@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Ledger — To-Do App (Level 2 Task 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="container header-row">
+        <div>
+          <p class="kicker">Codveda Technologies &bull; Level 2 Task 2</p>
+          <h1>Task Ledger</h1>
+        </div>
+
+        <div class="header-metrics" aria-label="Task summary">
+          <div class="metric">
+            <span class="metric-val" id="stat-total">0</span>
+            <span class="metric-lbl">Total</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val" id="stat-active">0</span>
+            <span class="metric-lbl">Active</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val" id="stat-done">0</span>
+            <span class="metric-lbl">Completed</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <section class="card composer-card" aria-labelledby="composer-title">
+        <h2 id="composer-title" class="sr-only">Add new task</h2>
+        <form id="task-form" class="composer-form">
+          <div class="grow">
+            <label class="sr-only" for="task-input">Task description</label>
+            <input
+              id="task-input"
+              name="title"
+              type="text"
+              maxlength="160"
+              placeholder="Add a deliverable, review item, or sprint task..."
+              required
+            >
+          </div>
+
+          <div class="composer-controls">
+            <label class="sr-only" for="task-priority">Priority</label>
+            <select id="task-priority" name="priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+
+            <label class="sr-only" for="task-due">Due date</label>
+            <input id="task-due" name="dueDate" type="date">
+
+            <button class="btn primary" type="submit">Add Task</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card toolbar-card" aria-label="Filter and data tools">
+        <div class="toolbar-row">
+          <div class="segmented" role="group" aria-label="Filter tasks">
+            <button class="seg-btn is-active" type="button" data-filter="all">All</button>
+            <button class="seg-btn" type="button" data-filter="active">Active</button>
+            <button class="seg-btn" type="button" data-filter="completed">Completed</button>
+          </div>
+
+          <div class="search-wrap">
+            <label class="sr-only" for="task-search">Search tasks</label>
+            <input id="task-search" type="search" placeholder="Filter by keyword...">
+          </div>
+        </div>
+
+        <div class="toolbar-row secondary">
+          <div class="utility-actions">
+            <button class="ghost-btn" type="button" id="clear-completed">Clear Completed</button>
+            <button class="ghost-btn" type="button" id="export-json">Export JSON</button>
+            <label class="ghost-btn file-label">
+              Import JSON
+              <input type="file" id="import-json" accept="application/json" hidden>
+            </label>
+          </div>
+          <span class="sync-note" id="sync-note" role="status" aria-live="polite">Synced to localStorage</span>
+        </div>
+      </section>
+
+      <section class="card list-card" aria-labelledby="list-heading">
+        <div class="list-head">
+          <h2 id="list-heading">Queue</h2>
+          <span class="hint">Drag handle to reorder &bull; Double-click title to edit</span>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>No tasks match the current view.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text">Task removed.</span>
+    <button type="button" id="toast-undo">Undo</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
